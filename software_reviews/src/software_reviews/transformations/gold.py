@@ -9,3 +9,12 @@ def gold_review():
     product = spark.read.table("workspace.dev.silver_product")\
         .select("parent_asin","title","main_category","average_rating","rating_number","price","store")
     return review.join(product,"parent_asin","left")
+
+@dp.materialized_view(comment="summary")
+def gold_product_summary():
+    product = spark.read.table("workspace.dev.silver_product")\
+        .select("parent_asin","title","main_category","store","price","average_rating","rating_number")
+    review_stats = spark.read.table("workspace.dev.silver_review")\
+        .groupby("parent_asin")\
+            .agg(count("*").alias("review_count"),avg("rating").alias("avg_review_rating"))
+    return product.join(review_stats,"parent_asin","left")
