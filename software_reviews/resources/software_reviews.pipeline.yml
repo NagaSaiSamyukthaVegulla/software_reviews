@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    software_reviews:
+      name: software_reviews
+      libraries:
+        - glob:
+            include: ../src/software_reviews/transformations/**
+      catalog: workspace
+      channel: CURRENT
+      continuous: false
+      parent_path: /Workspace/Users/samyukthavegulla@gmail.com
+      photon: true
+      root_path: ../src/software_reviews
+      schema: dev
+      serverless: true
+      testing:
+        sources:
+          - glob:
+              include: ../src/software_reviews/tests/**
